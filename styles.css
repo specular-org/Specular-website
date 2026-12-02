@@ -1853,7 +1853,9 @@ h1 span {
   height: 36px;
 }
 
-.support-items .brand-icon--pi img {
+.support-items .brand-icon--pi img,
+.support-items .brand-icon--cursor img,
+.support-items .brand-icon--antigravity img {
   width: 30px;
   height: 30px;
 }
