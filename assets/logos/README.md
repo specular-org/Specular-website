@@ -9,6 +9,10 @@ recommended model families.
   `primer/octicons` repository.
 - `opencode.png`: OpenCode favicon from `https://opencode.ai/`.
 - `pi.svg`: Pi favicon from `https://pi.dev/`.
+- `cursor.svg`: Cursor favicon from `https://cursor.com/`.
+- `antigravity.svg`: Google Antigravity favicon from
+  `https://antigravity.google/`, with its dark-mode style removed so the
+  background stays white.
 - `zai.svg`: Z.ai logo from `https://z.ai/`.
 - `kimi.png`: Kimi favicon from `https://www.kimi.com/`.
 - `slack.png`: Official Slack mark from Slack's public brand asset CDN.
