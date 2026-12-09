@@ -1,0 +1,802 @@
+/* Bug list page: systems on the left, the selected system's findings on the
+   right. Colors are the site tokens from ../styles.css; the only additions
+   are the fills for status marks, tuned per theme so they stay distinguishable
+   on each surface. */
+
+/* The site stylesheet gives <body> overflow-x: hidden, which turns it into a
+   scroll container and stops anything inside from sticking. Clipping hides
+   the same overflow and lets the system list stay in view. */
+.bugs-page {
+  overflow-x: clip;
+}
+
+.bugs-main {
+  /* One radius per level of nesting, so an inner corner is never rounder
+     than the box around it. */
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --fill-fixed: #3fb877;
+  --fill-confirmed: #2e9bd3;
+  --fill-reported: #e36b00;
+  --fill-none: rgba(139, 181, 211, 0.3);
+  --ring-known: rgba(139, 181, 211, 0.55);
+  --panel: rgba(10, 23, 36, 0.82);
+  --inset: rgba(139, 181, 211, 0.055);
+  --hover: rgba(116, 209, 255, 0.045);
+  padding: 60px 0 88px;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] .bugs-main {
+  --fill-fixed: #14864a;
+  --fill-confirmed: #078dca;
+  --fill-reported: #ec6900;
+  --fill-none: rgba(15, 65, 95, 0.2);
+  --ring-known: rgba(15, 65, 95, 0.46);
+  --panel: #ffffff;
+  --inset: rgba(15, 65, 95, 0.045);
+  --hover: rgba(7, 141, 202, 0.045);
+  color-scheme: light;
+}
+
+.bugs-main button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bugs-main :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.bugs-main code {
+  padding: 0.08em 0.34em;
+  border-radius: var(--r-xs);
+  background: var(--inset);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.bugs-main .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- status marks ---------------------------------------------------- */
+
+.bugs-main .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.bugs-main .seg {
+  min-width: 4px;
+  border-radius: 4px;
+}
+
+.bugs-main .dot,
+.bugs-main .seg {
+  background: var(--fill-none);
+}
+
+.bugs-main .dot-fixed,
+.bugs-main .seg-fixed {
+  background: var(--fill-fixed);
+}
+
+.bugs-main .dot-confirmed,
+.bugs-main .seg-confirmed {
+  background: var(--fill-confirmed);
+}
+
+.bugs-main .dot-reported,
+.bugs-main .seg-reported {
+  background: var(--fill-reported);
+}
+
+.bugs-main .dot-known {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ring-known);
+}
+
+.bugs-main .seg-known {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ring-known);
+}
+
+.bugs-main .caret {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+}
+
+/* ---- page head ------------------------------------------------------- */
+
+/* The numbers share the title's baseline, so they never rise above it;
+   their labels hang below. */
+.bugs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 22px 56px;
+}
+
+.bugs-head h1 {
+  max-width: none;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.1rem, 3.1vw, 2.75rem);
+  font-weight: 740;
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+}
+
+.bugs-stats {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bugs-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 28px;
+  border-left: 1px solid var(--line);
+}
+
+.bugs-stats li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.bugs-stats li:last-child {
+  padding-right: 0;
+}
+
+.bugs-stats b {
+  color: var(--text);
+  font-size: 1.75rem;
+  font-weight: 720;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bugs-stats span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* ---- two panes ------------------------------------------------------- */
+
+.bugs-split {
+  display: grid;
+  grid-template-columns: 316px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+.bugs-side {
+  position: sticky;
+  top: 92px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  /* --side-top is where the panel currently sits; the script keeps it. */
+  max-height: calc(100vh - var(--side-top, 92px) - 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.bugs-search {
+  position: relative;
+  display: block;
+}
+
+.bugs-search::before {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 15px;
+  height: 15px;
+  margin-top: -7.5px;
+  background: var(--muted);
+  content: "";
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.6'/%3E%3Cpath d='m10.6 10.6 3.4 3.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.6'/%3E%3Cpath d='m10.6 10.6 3.4 3.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.bugs-search input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px 0 42px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+}
+
+.bugs-search input::placeholder {
+  color: var(--muted);
+}
+
+.bugs-search input:focus-visible {
+  border-bottom-color: var(--blue);
+  outline: 0;
+  background: var(--hover);
+}
+
+.bugs-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.bugs-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 40px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  transition: background-color 120ms ease;
+}
+
+.bugs-pick + .bugs-pick {
+  border-left: 1px solid var(--line);
+}
+
+.bugs-pick:hover {
+  background: var(--hover);
+}
+
+.bugs-pick > span {
+  flex: none;
+  padding-left: 16px;
+  pointer-events: none;
+}
+
+.bugs-pick select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 28px 0 7px;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+}
+
+.bugs-pick select:focus-visible {
+  outline-offset: -2px;
+}
+
+.bugs-pick::after {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 6px;
+  height: 6px;
+  margin-top: -5px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+  content: "";
+  pointer-events: none;
+}
+
+.bugs-systems {
+  position: relative;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.bugs-main .bugs-system {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 120ms ease;
+}
+
+.bugs-system b {
+  overflow: hidden;
+  color: var(--text-soft);
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bugs-main .bugs-system:hover {
+  background: var(--hover);
+}
+
+.bugs-main .bugs-system[aria-current="true"] {
+  color: var(--muted-strong);
+  background: var(--blue-faint);
+}
+
+.bugs-system[aria-current="true"] b {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.bugs-main .bugs-system:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The way back to the spreadsheet, at the foot of the panel. */
+.bugs-sheet {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 14px;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 16px 12px;
+  border-top: 1px solid var(--line);
+  transition: background-color 120ms ease;
+}
+
+.bugs-sheet:hover {
+  background: var(--hover);
+}
+
+.bugs-main .bugs-sheet:focus-visible {
+  outline-offset: -2px;
+}
+
+.bugs-sheet svg {
+  width: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bugs-sheet-icon {
+  stroke: var(--green);
+  stroke-width: 1.4;
+}
+
+.bugs-sheet-arrow {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  transition: stroke 120ms ease;
+}
+
+.bugs-sheet:hover .bugs-sheet-arrow {
+  stroke: var(--text);
+}
+
+.bugs-sheet-text {
+  display: grid;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.bugs-sheet-text b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.bugs-sheet-text span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.bugs-none {
+  margin: 0;
+  padding: 18px 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.bugs-logo {
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: calc(var(--size) * 0.25);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line-strong);
+  object-fit: cover;
+}
+
+.bugs-logo-dark {
+  background: #0b1826;
+}
+
+.bugs-logo-initials {
+  display: grid;
+  place-items: center;
+  color: var(--muted-strong);
+  background: var(--inset);
+  font-size: calc(var(--size) * 0.36);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+/* ---- one system ------------------------------------------------------ */
+
+.bugs-detail {
+  min-width: 0;
+}
+
+.bugs-main .bugs-back {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.bugs-back .caret {
+  transform: rotate(135deg);
+}
+
+.bugs-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.bugs-detail-head > div {
+  min-width: 0;
+}
+
+.bugs-detail-head h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.875rem;
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.bugs-detail-head p {
+  margin: 3px 0 0;
+  color: var(--muted);
+}
+
+.bugs-detail-head .bugs-detail-count {
+  flex: none;
+  margin: 0 0 0 auto;
+  text-align: right;
+}
+
+.bugs-detail-count b {
+  display: block;
+  color: var(--text);
+  font-size: 1.875rem;
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bugs-detail-count span {
+  font-size: 0.8125rem;
+}
+
+.bugs-intro {
+  margin-top: 24px;
+}
+
+.bugs-intro p {
+  max-width: 76ch;
+  margin: 0;
+}
+
+.bugs-intro .bugs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
+.bugs-links a,
+.bugs-finding a,
+.bugs-source a {
+  color: var(--blue-bright);
+  text-decoration: underline transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms ease;
+}
+
+.bugs-links a,
+.bugs-finding-side a {
+  font-weight: 600;
+}
+
+.bugs-links a:hover,
+.bugs-finding a:hover,
+.bugs-source a:hover {
+  text-decoration-color: currentColor;
+}
+
+.bugs-breakdown {
+  margin-top: 24px;
+}
+
+.bugs-bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+}
+
+.bugs-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 12px 0 0;
+  padding: 0;
+  color: var(--muted-strong);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+.bugs-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bugs-legend b {
+  color: var(--text);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.bugs-findings {
+  margin-top: 24px;
+}
+
+.bugs-group + .bugs-group {
+  margin-top: 34px;
+}
+
+.bugs-group h3 {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.bugs-finding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 28px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.bugs-finding-main {
+  min-width: 0;
+}
+
+.bugs-finding:focus-visible {
+  outline-offset: 6px;
+}
+
+.bugs-finding p {
+  margin: 0;
+}
+
+.bugs-finding-title {
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.bugs-finding .bugs-finding-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.bugs-finding-side {
+  display: grid;
+  grid-template-columns: 104px 82px;
+  gap: 16px;
+  align-items: center;
+  padding-top: 1px;
+  font-size: 0.875rem;
+}
+
+/* The link ends on the same right edge as the count and the bar above. */
+.bugs-finding-side > :last-child {
+  justify-self: end;
+}
+
+.bugs-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.bugs-wip {
+  color: var(--muted);
+}
+
+.bugs-main .bugs-button {
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 120ms ease;
+}
+
+.bugs-main .bugs-button:hover {
+  background: var(--hover);
+}
+
+.bugs-empty {
+  margin: 0;
+  padding: 56px 0;
+  color: var(--muted-strong);
+}
+
+.bugs-empty p {
+  margin: 0;
+}
+
+.bugs-source {
+  margin-top: 40px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.bugs-empty a {
+  color: var(--blue-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- narrow screens: the list, then one system ----------------------- */
+
+@media (max-width: 900px) {
+  .bugs-main {
+    padding-top: 44px;
+  }
+
+  .bugs-split {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
+  }
+
+  .bugs-side {
+    position: static;
+    max-height: none;
+  }
+
+  .bugs-systems {
+    overflow: visible;
+  }
+
+  .bugs-main .bugs-system {
+    padding: 10px;
+  }
+
+  .bugs-split.is-detail .bugs-side,
+  .bugs-split:not(.is-detail) .bugs-detail {
+    display: none;
+  }
+
+  .bugs-main .bugs-back {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .bugs-stats {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 18px 32px;
+  }
+
+  .bugs-stats li {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .bugs-stats b {
+    font-size: 1.5rem;
+  }
+
+  .bugs-detail-head {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .bugs-detail-head h2 {
+    font-size: 1.5rem;
+  }
+
+  .bugs-detail-count b {
+    font-size: 1.5rem;
+  }
+
+  .bugs-finding {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .bugs-finding-side {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 20px;
+  }
+
+  .bugs-finding-side .bugs-state:has(> .visually-hidden:only-child) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bugs-main * {
+    transition: none !important;
+  }
+}
