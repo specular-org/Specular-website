@@ -1,0 +1,55 @@
+name: Sync bug list
+
+# Snapshots the public bug spreadsheet into bugs/data.json once a day.
+# Run it by hand from the Actions tab to publish a sheet edit right away.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Accept a snapshot that lost a large share of its findings
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-bugs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Snapshot the spreadsheet
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_bugs.py --logos ${{ inputs.force && '--force' || '' }}
+
+      - name: Commit the snapshot
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain bugs/data.json assets/systems)" ]; then
+            echo "The spreadsheet has not changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bugs/data.json assets/systems
+          git commit -m "Sync bug list from the spreadsheet"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with the workflow token does not start a Pages build on
+      # its own, so ask for one.
+      - name: Publish
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

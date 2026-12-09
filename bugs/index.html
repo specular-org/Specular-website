@@ -3,15 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#050d16" />
     <meta
-      http-equiv="refresh"
-      content="0; url=https://docs.google.com/spreadsheets/d/1AVXdKjNfD4952hZqyB-_wTdrzeTw0SD73f3F0zWJ0as/edit?gid=996176958#gid=996176958"
+      name="description"
+      content="Every bug Specular has found in real systems, by system, language, and status."
+    />
+    <meta name="theme-color" content="#050d16" />
+    <meta property="og:title" content="Bugs found by Specular" />
+    <meta
+      property="og:description"
+      content="Every bug Specular has found in real systems, by system, language, and status."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://specularhq.ai/bugs/" />
+    <meta property="og:image" content="https://specularhq.ai/assets/og.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Bugs found by Specular" />
+    <meta
+      name="twitter:description"
+      content="Every bug Specular has found in real systems, by system, language, and status."
     />
     <link rel="canonical" href="https://specularhq.ai/bugs/" />
-    <link rel="icon" href="../assets/favicon.png" type="image/png" />
     <title>Bugs found by Specular</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/png" />
     <script>
       (() => {
         let savedTheme = null;
@@ -19,33 +32,159 @@
           savedTheme = localStorage.getItem("specula-theme");
         } catch (_) {}
 
-        document.documentElement.dataset.theme =
+        const theme =
           savedTheme === "light" || savedTheme === "dark"
             ? savedTheme
             : window.matchMedia?.("(prefers-color-scheme: dark)").matches
               ? "dark"
               : "light";
 
-        window.location.replace(
-          "https://docs.google.com/spreadsheets/d/1AVXdKjNfD4952hZqyB-_wTdrzeTw0SD73f3F0zWJ0as/edit?gid=996176958#gid=996176958",
-        );
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", theme === "light" ? "#f6f9fb" : "#050d16");
       })();
     </script>
+    <link rel="preload" href="data.json" as="fetch" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="bugs.css" />
   </head>
-  <body class="redirect-page">
-    <main class="slack-redirect">
-      <a class="brand" href="../" aria-label="Specular home">
-        <img src="../assets/specula-wordmark.webp" alt="Specular" width="287" height="127" />
-      </a>
-      <section class="slack-redirect-card" aria-labelledby="bugs-title">
-        <p class="eyebrow"><span></span> Bug List</p>
-        <h1 id="bugs-title">Bugs found by Specular</h1>
-        <p>You are being redirected to the live Specular bug list.</p>
-        <a class="button button-primary" href="https://docs.google.com/spreadsheets/d/1AVXdKjNfD4952hZqyB-_wTdrzeTw0SD73f3F0zWJ0as/edit?gid=996176958#gid=996176958">
-          Continue to Bug List <span aria-hidden="true">→</span>
+  <body class="bugs-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="../" aria-label="Specular home">
+          <img src="../assets/specula-wordmark.webp" alt="Specular" width="287" height="127" />
         </a>
+
+        <nav aria-label="Primary navigation">
+          <a href="../">Home</a>
+          <a href="../blog/">Blog</a>
+          <a class="nav-current" href="./" aria-current="page">Bug List</a>
+          <a href="https://arxiv.org/abs/2607.25333" target="_blank" rel="noopener noreferrer">Paper</a>
+          <a href="../#users">Users</a>
+          <a href="../#contact">Community</a>
+          <a
+            class="github-nav"
+            href="https://github.com/specular-org/Specular"
+            aria-label="Specular on GitHub"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.08 0 0 .97-.31 3.16 1.19a10.9 10.9 0 0 1 5.76 0c2.19-1.5 3.16-1.19 3.16-1.19.63 1.61.23 2.79.11 3.08.74.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.14v3.26c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z" />
+            </svg>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+            title="Switch color theme"
+          >
+            <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
+            <span class="theme-icon theme-icon-moon" aria-hidden="true">◒</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="bugs-main">
+      <header class="bugs-head section-shell">
+        <h1 id="bugs-title">Bugs found by Specular</h1>
+        <ul class="bugs-stats">
+          <li><b data-stat="systems">89</b><span>Systems</span></li>
+          <li><b data-stat="findings">1,350</b><span>Findings</span></li>
+          <li><b data-stat="new">1,207</b><span>New bugs</span></li>
+          <li><b data-stat="confirmed">361</b><span><i class="dot dot-confirmed"></i>Confirmed</span></li>
+          <li><b data-stat="fixed">300</b><span><i class="dot dot-fixed"></i>Fixed</span></li>
+        </ul>
+      </header>
+
+      <section class="bugs-split section-shell" id="bugs-split" aria-labelledby="bugs-title">
+        <aside class="bugs-side" aria-label="Systems">
+          <form class="bugs-filters" id="bugs-filters" role="search" autocomplete="off">
+            <label class="bugs-search">
+              <span class="visually-hidden">Search systems and findings</span>
+              <input id="bugs-q" type="search" placeholder="Search" />
+            </label>
+            <div class="bugs-picks">
+              <label class="bugs-pick">
+                <span>Language</span>
+                <select id="bugs-lang"><option value="">All</option></select>
+              </label>
+              <label class="bugs-pick">
+                <span>Status</span>
+                <select id="bugs-status"><option value="">All</option></select>
+              </label>
+            </div>
+          </form>
+          <div class="bugs-systems" id="bugs-systems"></div>
+          <a class="bugs-sheet" href="https://docs.google.com/spreadsheets/d/1AVXdKjNfD4952hZqyB-_wTdrzeTw0SD73f3F0zWJ0as/edit?gid=996176958#gid=996176958" target="_blank" rel="noopener noreferrer">
+            <svg class="bugs-sheet-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 1.75h10c.7 0 1.25.55 1.25 1.25v10c0 .7-.55 1.25-1.25 1.25H3c-.7 0-1.25-.55-1.25-1.25V3c0-.7.55-1.25 1.25-1.25ZM1.75 5.75h12.5M1.75 10h12.5M6 5.75v8.5" />
+            </svg>
+            <span class="bugs-sheet-text">
+              <b>Source spreadsheet</b>
+              <span id="bugs-updated"></span>
+            </span>
+            <svg class="bugs-sheet-arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 11 11 5M6 5h5v5" />
+            </svg>
+          </a>
+        </aside>
+
+        <article class="bugs-detail" id="bugs-detail">
+          <p class="bugs-empty">Loading the bug list…</p>
+        </article>
+        <p class="visually-hidden" id="bugs-live" role="status"></p>
       </section>
+
+      <noscript>
+        <p class="bugs-source section-shell">
+          This page needs JavaScript. The same list is available in the
+          <a href="https://docs.google.com/spreadsheets/d/1AVXdKjNfD4952hZqyB-_wTdrzeTw0SD73f3F0zWJ0as/edit?gid=996176958#gid=996176958">source spreadsheet</a>.
+        </p>
+      </noscript>
     </main>
+
+    <footer class="site-footer">
+      <div class="section-shell footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../" aria-label="Specular home">
+            <img src="../assets/specula-wordmark.webp" alt="Specular" width="287" height="127" loading="lazy" decoding="async" />
+          </a>
+          <p>Scaling formal specs for autonomous bug finding.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <strong>Project</strong>
+            <a href="https://github.com/specular-org/Specular">GitHub</a>
+            <a href="https://github.com/specular-org/Specular/blob/main/docs/Usage.md">Documentation</a>
+            <a href="./">Bug List</a>
+            <a href="https://arxiv.org/abs/2607.25333" target="_blank" rel="noopener noreferrer">Paper</a>
+            <a href="../blog/">Blog</a>
+          </div>
+          <div>
+            <strong>Community</strong>
+            <a href="../slack/" target="_blank" rel="noopener noreferrer">Slack</a>
+            <a href="../#users">Users</a>
+            <a href="../#contact">Contact</a>
+            <a href="https://github.com/specular-org/Specular/issues">Issues</a>
+            <a href="https://github.com/specular-org/Specular/blob/main/CONTRIBUTING.md">Contribute</a>
+          </div>
+        </div>
+      </div>
+      <div class="section-shell footer-bottom">
+        <span>© 2026 Specular contributors</span>
+        <span>Open source under the Apache-2.0 license</span>
+      </div>
+    </footer>
+
+    <script src="../script.js" defer></script>
+    <script src="bugs.js" defer></script>
   </body>
 </html>
