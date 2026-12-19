@@ -996,6 +996,24 @@ h1 span {
   display: block;
 }
 
+@media (max-width: 1160px) {
+  .logo-wall {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 5%;
+    padding-block: 32px;
+  }
+
+  .logo-row {
+    display: contents;
+  }
+
+  .logo-row img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+
 .value-section,
 .outcomes-section,
 .start-section {
@@ -3054,12 +3072,8 @@ h1 span {
 
   .logo-wall {
     --logo-scale: 0.86;
-    padding-inline: 16px;
-  }
-
-  .logo-row {
-    gap: 16px 26px;
-    padding: 22px 0;
+    gap: 16px 5%;
+    padding: 22px 16px;
   }
 
   .logo-row a {

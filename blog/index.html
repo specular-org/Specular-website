@@ -101,6 +101,124 @@
         <article class="blog-entry reveal">
           <a
             class="blog-entry-image"
+            href="https://jack-vanlightly.com/blog/2026/12/18/what-i-found-running-specular-on-apache-kafka-consumer-groups"
+            aria-label="Read What I found running Specular on Apache Kafka consumer groups"
+          >
+            <img
+              src="../assets/blog-kafka-consumer-groups.webp"
+              width="1200"
+              height="576"
+              alt="Kafka consumer group findings by category, with 33 from model checking and 34 from code review"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div class="blog-entry-copy">
+            <p class="blog-entry-meta">Dec 18, 2026 · Jack Vanlightly</p>
+            <h3>What I found running Specular on Apache Kafka consumer groups</h3>
+            <p>
+              Jack Vanlightly breaks down 67 findings from a Specular run on
+              Kafka consumer groups. He compares what model checking and code
+              review uncovered, including a case where two consumers owned the
+              same partition.
+            </p>
+            <a class="blog-entry-link" href="https://jack-vanlightly.com/blog/2026/12/18/what-i-found-running-specular-on-apache-kafka-consumer-groups">
+              Read article <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-entry reveal">
+          <a
+            class="blog-entry-image"
+            href="https://julin.ai/2026/12/18/specular-on-manyan/"
+            aria-label="Read Specular on Manyan: a report"
+          >
+            <img
+              src="../assets/blog-manyan.webp"
+              width="1200"
+              height="576"
+              alt="Of 52 Manyan findings, 40 were reproduced and 32 were fixed in version 0.30.0"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div class="blog-entry-copy">
+            <p class="blog-entry-meta">Dec 18, 2026 · Ju Lin</p>
+            <h3>Specular on Manyan: a report</h3>
+            <p>
+              Ju Lin connected Manyan to Specular as an experimental backend and
+              used it to check its own search algorithm. He fixed 32 bugs,
+              including failures in worker coordination and checkpoint recovery.
+            </p>
+            <a class="blog-entry-link" href="https://julin.ai/2026/12/18/specular-on-manyan/">
+              Read article <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-entry reveal">
+          <a
+            class="blog-entry-image"
+            href="https://brooker.co.za/blog/2026/12/08/incorrectness.html"
+            aria-label="Read Correct Software II: What Went Wrong"
+          >
+            <img
+              src="../assets/blog-lease.webp"
+              width="1200"
+              height="576"
+              alt="Two forked workers generate the same owner ID and both acquire the same lock"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div class="blog-entry-copy">
+            <p class="blog-entry-meta">Dec 8, 2026 · Marc Brooker</p>
+            <h3>Correct Software II: What Went Wrong</h3>
+            <p>
+              Marc Brooker revisits his lease client after bug reports from the
+              Specular and Ephyra teams. His proof assumed unique owner IDs, yet
+              two forked processes could generate the same ID and both acquire
+              the lock.
+            </p>
+            <a class="blog-entry-link" href="https://brooker.co.za/blog/2026/12/08/incorrectness.html">
+              Read article <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-entry reveal">
+          <a
+            class="blog-entry-image"
+            href="https://muratbuffalo.blogspot.com/2026/12/tlas-sudden-rise-to-stardom.html"
+            aria-label="Read TLA+'s sudden rise to stardom"
+          >
+            <img
+              src="../assets/blog-tla-adoption.webp"
+              width="1200"
+              height="576"
+              alt="Sketch of the rising value and falling cost of formal methods, with the curves crossing in 2026"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div class="blog-entry-copy">
+            <p class="blog-entry-meta">Dec 6, 2026 · Murat Demirbas</p>
+            <h3>TLA+'s sudden rise to stardom</h3>
+            <p>
+              Murat Demirbas explains how AI has lowered the cost of writing TLA+
+              specifications while raising the stakes for checking generated
+              code. He points to Specular as a way to run model checking in CI.
+            </p>
+            <a class="blog-entry-link" href="https://muratbuffalo.blogspot.com/2026/12/tlas-sudden-rise-to-stardom.html">
+              Read article <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-entry reveal">
+          <a
+            class="blog-entry-image"
             href="https://www.jiqizhixin.com/articles/2026-08-26-9"
             hreflang="zh-CN"
             aria-label="Read the Chinese-language feature about Specula on 机器之心"
