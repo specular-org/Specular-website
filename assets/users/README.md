@@ -1,3 +1,8 @@
 # User logos
 
-Copied from `docs/logos/` in `specular-org/Specular`. Keep this set, the link targets, and the per-logo heights in sync with the "Who uses Specular?" section of the Specular README. `*-dark.png` files are shown in the dark theme.
+Copy the PNGs from `docs/logos/` in `specular-org/Specular`. Keep the groups,
+order, and links in sync with the “Who uses Specular?” section of the README.
+Use `*-dark.png` for the dark theme.
+
+Set the display height with `--logo-h` and adjust the vertical position with
+`--logo-y` in `index.html`. Check the alignment on desktop and mobile in both themes.
