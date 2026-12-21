@@ -196,7 +196,7 @@
             local system repository.
           </p>
           <ol class="start-steps">
-            <li><span>1</span><div><strong>Install Specular</strong><p>Clone the project and install its command-line tool.</p></div></li>
+            <li><span>1</span><div><strong>Install Specular</strong><p>Install the command-line tool from PyPI.</p></div></li>
             <li><span>2</span><div><strong>Configure your agent</strong><p>Run setup once to install the skills and supporting tools.</p></div></li>
             <li><span>3</span><div><strong>Start a run</strong><p>Give Specular a name and the path to your system.</p></div></li>
           </ol>
@@ -212,6 +212,20 @@
               <div class="builder-options" role="group" aria-label="Command type">
                 <button type="button" data-builder-mode="install" aria-pressed="true">Install</button>
                 <button type="button" data-builder-mode="run" aria-pressed="false">Run</button>
+              </div>
+            </div>
+
+            <div class="builder-row" data-install-config>
+              <span class="builder-label">Installer</span>
+              <div class="builder-control-stack">
+                <div class="builder-options" role="group" aria-label="Installer">
+                  <button type="button" data-builder-installer="pipx" aria-pressed="true">pipx</button>
+                  <button type="button" data-builder-installer="uv" aria-pressed="false">uv</button>
+                  <button type="button" data-builder-installer="pip" aria-pressed="false">pip</button>
+                </div>
+                <p class="builder-inline-help" data-installer-help>
+                  If your shell cannot find specular, run pipx ensurepath and open a new terminal.
+                </p>
               </div>
             </div>
 
@@ -249,9 +263,7 @@
                 Copy <span aria-hidden="true">▣</span>
               </button>
             </div>
-            <pre><code id="quick-command" data-generated-command>git clone https://github.com/specular-org/Specular.git
-cd Specular
-uv tool install -e .
+            <pre><code id="quick-command" data-generated-command>pipx install specular-cli
 specular setup</code></pre>
           </div>
 

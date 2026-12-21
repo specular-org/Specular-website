@@ -99,11 +99,35 @@
   if (builder) {
     const modeButtons = [...builder.querySelectorAll("[data-builder-mode]")];
     const agentButtons = [...builder.querySelectorAll("[data-builder-agent]")];
+    const installerButtons = [...builder.querySelectorAll("[data-builder-installer]")];
     const sourceButtons = [...builder.querySelectorAll("[data-builder-source]")];
+    const installConfigRows = [...builder.querySelectorAll("[data-install-config]")];
     const runConfigRows = [...builder.querySelectorAll("[data-run-config]")];
     const command = builder.querySelector("[data-generated-command]");
+    const installerHelp = builder.querySelector("[data-installer-help]");
     const sourceHelp = builder.querySelector("[data-source-help]");
+    // Install commands follow README.md#setup and docs/Usage.md#install in specular-org/Specular;
+    // keep them in sync. The venv lines and the uv and pip hints are the site's own.
+    const installers = {
+      pipx: {
+        commands: ["pipx install specular-cli"],
+        help: "If your shell cannot find specular, run pipx ensurepath and open a new terminal.",
+      },
+      uv: {
+        commands: ["uv tool install specular-cli"],
+        help: "If your shell cannot find specular, run uv tool update-shell.",
+      },
+      pip: {
+        commands: [
+          "python3 -m venv .venv",
+          ". .venv/bin/activate",
+          "python -m pip install specular-cli",
+        ],
+        help: "Activate this environment each time you use specular.",
+      },
+    };
     let mode = "install";
+    let installer = "pipx";
     let agent = "claude-code";
     let source = "working";
 
@@ -111,6 +135,7 @@
       buttons.forEach((button) => {
         const value =
           button.dataset.builderMode ??
+          button.dataset.builderInstaller ??
           button.dataset.builderAgent ??
           button.dataset.builderSource;
         button.setAttribute("aria-pressed", String(value === selected));
@@ -119,17 +144,19 @@
 
     const renderCommand = () => {
       const isRun = mode === "run";
+      installConfigRows.forEach((row) => {
+        row.hidden = isRun;
+      });
       runConfigRows.forEach((row) => {
         row.hidden = !isRun;
       });
 
       if (!isRun) {
         command.textContent = [
-          "git clone https://github.com/specular-org/Specular.git",
-          "cd Specular",
-          "uv tool install -e .",
+          ...installers[installer].commands,
           "specular setup",
         ].join("\n");
+        installerHelp.textContent = installers[installer].help;
         return;
       }
 
@@ -154,6 +181,14 @@
       button.addEventListener("click", () => {
         mode = button.dataset.builderMode;
         selectButton(modeButtons, mode);
+        renderCommand();
+      });
+    });
+
+    installerButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        installer = button.dataset.builderInstaller;
+        selectButton(installerButtons, installer);
         renderCommand();
       });
     });
