@@ -206,32 +206,39 @@
         </div>
 
         <div class="quickstart command-builder reveal" data-command-builder>
-          <div class="builder-controls">
-            <div class="builder-row">
-              <span class="builder-label">Command</span>
-              <div class="builder-options" role="group" aria-label="Command type">
-                <button type="button" data-builder-mode="install" aria-pressed="true">Install</button>
-                <button type="button" data-builder-mode="run" aria-pressed="false">Run</button>
-              </div>
+          <div class="builder-header">
+            <div class="builder-modes" role="group" aria-label="Command type">
+              <button type="button" data-builder-mode="install" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+                Install
+              </button>
+              <button type="button" data-builder-mode="run" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 14 8-14 8z" /></svg>
+                Run
+              </button>
             </div>
+            <button class="command-copy" type="button" data-copy-target="#quick-command" aria-live="polite">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="2" />
+                <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
+              </svg>
+              Copy
+            </button>
+          </div>
 
+          <div class="builder-controls">
             <div class="builder-row" data-install-config>
               <span class="builder-label">Installer</span>
-              <div class="builder-control-stack">
-                <div class="builder-options" role="group" aria-label="Installer">
-                  <button type="button" data-builder-installer="pipx" aria-pressed="true">pipx</button>
-                  <button type="button" data-builder-installer="uv" aria-pressed="false">uv</button>
-                  <button type="button" data-builder-installer="pip" aria-pressed="false">pip</button>
-                </div>
-                <p class="builder-inline-help" data-installer-help>
-                  If your shell cannot find specular, run pipx ensurepath and open a new terminal.
-                </p>
+              <div class="builder-options" role="group" aria-label="Installer">
+                <button type="button" data-builder-installer="pipx" aria-pressed="true">pipx</button>
+                <button type="button" data-builder-installer="uv" aria-pressed="false">uv</button>
+                <button type="button" data-builder-installer="pip" aria-pressed="false">pip</button>
               </div>
             </div>
 
             <div class="builder-row" data-run-config hidden>
               <span class="builder-label">Agent</span>
-              <div class="builder-options builder-options-wrap" role="group" aria-label="Coding agent">
+              <div class="builder-options builder-agents" role="group" aria-label="Coding agent">
                 <button type="button" data-builder-agent="claude-code" aria-pressed="true">Claude Code</button>
                 <button type="button" data-builder-agent="codex" aria-pressed="false">Codex</button>
                 <button type="button" data-builder-agent="copilot-cli" aria-pressed="false">Copilot CLI</button>
@@ -244,29 +251,36 @@
 
             <div class="builder-row" data-run-config hidden>
               <span class="builder-label">Source</span>
-              <div class="builder-control-stack">
-                <div class="builder-options" role="group" aria-label="Source checkout handling">
-                  <button type="button" data-builder-source="working" aria-pressed="true">Edit source</button>
-                  <button type="button" data-builder-source="keep" aria-pressed="false">Use a copy</button>
-                </div>
-                <p class="builder-inline-help" data-source-help>
-                  Specular works in the selected repository and may modify its files.
-                </p>
+              <div class="builder-options" role="group" aria-label="Source checkout handling">
+                <button type="button" data-builder-source="working" aria-pressed="true">Edit source</button>
+                <button type="button" data-builder-source="keep" aria-pressed="false">Use a copy</button>
               </div>
             </div>
           </div>
 
-          <div class="command-output">
-            <div class="command-output-heading">
-              <span>Run this Command:</span>
-              <button class="command-copy" type="button" data-copy-target="#quick-command">
-                Copy <span aria-hidden="true">▣</span>
-              </button>
-            </div>
-            <pre><code id="quick-command" data-generated-command>pipx install specular-cli
-specular setup</code></pre>
+          <pre class="command-output"><code id="quick-command" data-generated-command><span>pipx</span> install specular-cli
+<span>specular</span> setup</code></pre>
+          <div class="builder-help">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v5m0-9v.5" />
+            </svg>
+            <p data-installer-help="pipx">
+              If your shell can’t find <code>specular</code>, run <code>pipx ensurepath</code> and open a new terminal.
+            </p>
+            <p data-installer-help="uv" hidden>
+              If your shell can’t find <code>specular</code>, run <code>uv tool update-shell</code> and open a new terminal.
+            </p>
+            <p data-installer-help="pip" hidden>
+              Activate this environment each time you use <code>specular</code>.
+            </p>
+            <p data-source-help="working" hidden>
+              Specular works in the selected repository and may modify its files.
+            </p>
+            <p data-source-help="keep" hidden>
+              Keeps the original repository untouched and saves changes to <code>changes.patch</code>.
+            </p>
           </div>
-
         </div>
       </section>
 

@@ -104,27 +104,43 @@
     const installConfigRows = [...builder.querySelectorAll("[data-install-config]")];
     const runConfigRows = [...builder.querySelectorAll("[data-run-config]")];
     const command = builder.querySelector("[data-generated-command]");
-    const installerHelp = builder.querySelector("[data-installer-help]");
-    const sourceHelp = builder.querySelector("[data-source-help]");
+    const hints = builder.querySelectorAll("[data-installer-help], [data-source-help]");
+    const copyButton = builder.querySelector("[data-copy-target]");
+    const copyLabel = [...copyButton.childNodes];
+    let resetTimer;
+
+    const resetCopy = () => {
+      if (resetTimer === undefined) return;
+      window.clearTimeout(resetTimer);
+      resetTimer = undefined;
+      copyButton.replaceChildren(...copyLabel);
+    };
+
+    copyButton.addEventListener("click", async () => {
+      const text = command.textContent;
+      let feedback;
+      try {
+        await copyText(text);
+        feedback = "Copied ✓";
+      } catch (_) {
+        feedback = "Copy failed";
+      }
+      if (text !== command.textContent) return;
+      window.clearTimeout(resetTimer);
+      copyButton.textContent = feedback;
+      resetTimer = window.setTimeout(resetCopy, 1600);
+    });
+
     // Install commands follow README.md#setup and docs/Usage.md#install in specular-org/Specular;
-    // keep them in sync. The venv lines and the uv and pip hints are the site's own.
+    // keep them in sync. The site adds the virtual environment steps for pip.
     const installers = {
-      pipx: {
-        commands: ["pipx install specular-cli"],
-        help: "If your shell cannot find specular, run pipx ensurepath and open a new terminal.",
-      },
-      uv: {
-        commands: ["uv tool install specular-cli"],
-        help: "If your shell cannot find specular, run uv tool update-shell.",
-      },
-      pip: {
-        commands: [
-          "python3 -m venv .venv",
-          ". .venv/bin/activate",
-          "python -m pip install specular-cli",
-        ],
-        help: "Activate this environment each time you use specular.",
-      },
+      pipx: ["pipx install specular-cli"],
+      uv: ["uv tool install specular-cli"],
+      pip: [
+        "python3 -m venv .venv",
+        ". .venv/bin/activate",
+        "python -m pip install specular-cli",
+      ],
     };
     let mode = "install";
     let installer = "pipx";
@@ -142,7 +158,20 @@
       });
     };
 
+    // Keep prompts out of the copied text. A multi-line invocation gets one prompt.
+    const showCommands = (...commands) => {
+      command.replaceChildren();
+      commands.forEach((line, index) => {
+        const [name] = line.split(" ", 1);
+        const executable = document.createElement("span");
+        executable.textContent = name;
+        if (index) command.append("\n");
+        command.append(executable, line.slice(name.length));
+      });
+    };
+
     const renderCommand = () => {
+      resetCopy();
       const isRun = mode === "run";
       installConfigRows.forEach((row) => {
         row.hidden = isRun;
@@ -150,13 +179,14 @@
       runConfigRows.forEach((row) => {
         row.hidden = !isRun;
       });
+      hints.forEach((hint) => {
+        hint.hidden = isRun
+          ? hint.dataset.sourceHelp !== source
+          : hint.dataset.installerHelp !== installer;
+      });
 
       if (!isRun) {
-        command.textContent = [
-          ...installers[installer].commands,
-          "specular setup",
-        ].join("\n");
-        installerHelp.textContent = installers[installer].help;
+        showCommands(...installers[installer], "specular setup");
         return;
       }
 
@@ -164,17 +194,7 @@
       if (agent !== "claude-code") options.push(`--agent=${agent}`);
       if (source === "keep") options.push("--keep-original");
       options.push("--artifact=/path/to/repo");
-      command.textContent = [
-        "specular run mysys \\",
-        ...options.map(
-          (option, index) =>
-            `  ${option}${index === options.length - 1 ? "" : " \\"}`,
-        ),
-      ].join("\n");
-      sourceHelp.textContent =
-        source === "keep"
-          ? "Keeps the original repository untouched and saves changes to changes.patch."
-          : "Specular works in the selected repository and may modify its files.";
+      showCommands(["specular run mysys", ...options].join(" \\\n  "));
     };
 
     modeButtons.forEach((button) => {
@@ -217,22 +237,6 @@
       const previous = button.innerHTML;
       try {
         await copyText(button.dataset.copy ?? "");
-        button.textContent = "Copied ✓";
-      } catch (_) {
-        button.textContent = "Copy failed";
-      }
-      window.setTimeout(() => {
-        button.innerHTML = previous;
-      }, 1600);
-    });
-  });
-
-  document.querySelectorAll("[data-copy-target]").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const previous = button.innerHTML;
-      const source = document.querySelector(button.dataset.copyTarget ?? "");
-      try {
-        await copyText(source?.textContent?.trim() ?? "");
         button.textContent = "Copied ✓";
       } catch (_) {
         button.textContent = "Copy failed";
