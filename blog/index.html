@@ -44,6 +44,7 @@
       })();
     </script>
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="blog.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -81,118 +82,252 @@
             aria-pressed="false"
             title="Switch color theme"
           >
-            <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
-            <span class="theme-icon theme-icon-moon" aria-hidden="true">◒</span>
+            <span class="theme-icon theme-icon-sun" aria-hidden="true">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M4.92 4.92l1.42 1.42M17.66 17.66l1.42 1.42M4.92 19.08l1.42-1.42M17.66 6.34l1.42-1.42"
+                />
+              </svg>
+            </span>
+            <span class="theme-icon theme-icon-moon" aria-hidden="true">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.9 13A9 9 0 1 1 11 3a7 7 0 0 0 9.9 10Z" />
+              </svg>
+            </span>
           </button>
         </div>
       </div>
     </header>
 
-    <main id="main" class="blog-main">
-      <section class="blog-hero section-shell" aria-labelledby="blog-title">
-        <h1 id="blog-title" class="reveal">Blog</h1>
-        <p class="blog-lede reveal">
-          News, articles, and commentary about Specular from the systems and formal methods community.
-        </p>
-      </section>
-
-      <section class="blog-list section-shell" aria-labelledby="writing-title">
-        <h2 id="writing-title" class="sr-only">News and writing about Specular</h2>
-        <article class="blog-entry reveal">
-          <a
-            class="blog-entry-image"
-            href="https://jack-vanlightly.com/blog/2026/12/18/what-i-found-running-specular-on-apache-kafka-consumer-groups"
-            aria-label="Read What I found running Specular on Apache Kafka consumer groups"
-          >
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <g id="icon-layers"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" /></g>
+        <g id="icon-zoom">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5 21 21" />
+        </g>
+        <g id="icon-arrow"><path d="M5 19 19 5M6 5h13v13" /></g>
+      </defs>
+    </svg>
+    <main id="main" class="journal section-shell">
+      <div class="masthead">
+        <div>
+          <h1>Blog</h1>
+          <p>Research, field reports, and perspectives from the Specular community.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter posts" hidden>
+          <button type="button" aria-pressed="true" data-filter="all">
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            All posts
+          </button>
+          <button type="button" aria-pressed="false" data-filter="series">
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-layers" /></svg>
+            Series
+          </button>
+          <button type="button" aria-pressed="false" data-filter="article">
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <path d="M8 8h8m-8 4h8m-8 4h4" />
+            </svg>
+            Articles
+          </button>
+        </div>
+        <span class="sr-only" aria-live="polite" id="results"></span>
+      </div>
+      <div class="entries">
+        <article class="item" data-kind="article" id="cross-validation">
+          <figure class="document">
             <img
-              src="../assets/blog-kafka-consumer-groups.webp"
-              width="1200"
-              height="576"
-              alt="Kafka consumer group findings by category, with 33 from model checking and 34 from code review"
-              loading="lazy"
+              src="../assets/blog-cross-validation.png"
+              width="1114"
+              height="512"
+              alt="Figure 3 from Murat Demirbas’s article on cross-validation of the model, code, and properties."
               decoding="async"
             />
-          </a>
-          <div class="blog-entry-copy">
-            <p class="blog-entry-meta">Dec 18, 2026 · Jack Vanlightly</p>
-            <h3>What I found running Specular on Apache Kafka consumer groups</h3>
-            <p>
-              Jack Vanlightly breaks down 67 findings from a Specular run on
-              Kafka consumer groups. He compares what model checking and code
-              review uncovered, including a case where two consumers owned the
-              same partition.
+          </figure>
+          <div class="copy">
+            <p class="byline">
+              <span class="author">Murat Demirbas</span>
+              <span class="divider" aria-hidden="true">·</span>
+              <time datetime="2026-12-21">Dec 21, 2026</time>
             </p>
-            <a class="blog-entry-link" href="https://jack-vanlightly.com/blog/2026/12/18/what-i-found-running-specular-on-apache-kafka-consumer-groups">
-              Read article <span aria-hidden="true">↗</span>
-            </a>
+            <h2>Specular: Push-Button Model Checking of Real-World Systems</h2>
+            <p class="summary">
+              How does Specular tell a bug in the code from a mistake in the model? Murat Demirbas explains
+              how trace validation, model checking, and replay work together.
+            </p>
+            <div class="actions">
+              <a
+                href="https://muratbuffalo.blogspot.com/2026/12/specular-push-button-model-checking-of.html"
+                aria-label="Read article — Specular: Push-Button Model Checking of Real-World Systems"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read article
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+            </div>
           </div>
         </article>
 
-        <article class="blog-entry reveal">
-          <a
-            class="blog-entry-image"
-            href="https://julin.ai/2026/12/18/specular-on-manyan/"
-            aria-label="Read Specular on Manyan: a report"
-          >
+        <article class="item" data-kind="series" id="manyan">
+          <figure class="document">
             <img
               src="../assets/blog-manyan.webp"
               width="1200"
               height="576"
-              alt="Of 52 Manyan findings, 40 were reproduced and 32 were fixed in version 0.30.0"
+              alt="First run on Manyan, based on Ju Lin’s report. Of 52 findings, 40 were reproduced and 32 were fixed in version 0.30.0."
               loading="lazy"
               decoding="async"
             />
-          </a>
-          <div class="blog-entry-copy">
-            <p class="blog-entry-meta">Dec 18, 2026 · Ju Lin</p>
-            <h3>Specular on Manyan: a report</h3>
-            <p>
-              Ju Lin connected Manyan to Specular as an experimental backend and
-              used it to check its own search algorithm. He fixed 32 bugs,
-              including failures in worker coordination and checkpoint recovery.
+          </figure>
+          <div class="copy">
+            <p class="byline">
+              <span class="author">Ju Lin</span>
+              <span class="divider" aria-hidden="true">·</span>
+              <span>Dec 18–21, 2026</span>
+              <span class="divider" aria-hidden="true">·</span>
+              <span class="series-note">
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-layers" /></svg>
+                2-part series
+              </span>
             </p>
-            <a class="blog-entry-link" href="https://julin.ai/2026/12/18/specular-on-manyan/">
-              Read article <span aria-hidden="true">↗</span>
-            </a>
+            <h2>Specular on Manyan</h2>
+            <p class="summary">
+              Ju Lin used Manyan to check its own search engine. In a second run, he compared Manyan’s TLA+
+              semantics with TLC and a reference implementation in Lean.
+            </p>
+            <div class="actions">
+              <a
+                href="https://julin.ai/2026/12/21/specular-on-manyan-semantics/"
+                title="TLA+ semantics · Dec 21, 2026"
+                aria-label="TLA+ semantics · Dec 21, 2026"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                TLA+ semantics
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+              <a
+                href="https://julin.ai/2026/12/18/specular-on-manyan/"
+                title="Concurrent search · Dec 18, 2026"
+                aria-label="Concurrent search · Dec 18, 2026"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Concurrent search
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+            </div>
           </div>
         </article>
 
-        <article class="blog-entry reveal">
-          <a
-            class="blog-entry-image"
-            href="https://brooker.co.za/blog/2026/12/08/incorrectness.html"
-            aria-label="Read Correct Software II: What Went Wrong"
-          >
+        <article class="item" data-kind="series" id="data-infrastructure">
+          <figure class="document">
             <img
-              src="../assets/blog-lease.webp"
-              width="1200"
-              height="576"
-              alt="Two forked workers generate the same owner ID and both acquire the same lock"
+              src="../assets/blog-debezium.webp"
+              width="1960"
+              height="1168"
+              alt="Debezium findings by failure mode, grouped by model checking and code review. Chart by Jack Vanlightly."
               loading="lazy"
               decoding="async"
             />
-          </a>
-          <div class="blog-entry-copy">
-            <p class="blog-entry-meta">Dec 8, 2026 · Marc Brooker</p>
-            <h3>Correct Software II: What Went Wrong</h3>
-            <p>
-              Marc Brooker revisits his lease client after bug reports from the
-              Specular and Ephyra teams. His proof assumed unique owner IDs, yet
-              two forked processes could generate the same ID and both acquire
-              the lock.
+          </figure>
+          <div class="copy">
+            <p class="byline">
+              <span class="author">Jack Vanlightly</span>
+              <span class="divider" aria-hidden="true">·</span>
+              <span>Dec 18–20, 2026</span>
+              <span class="divider" aria-hidden="true">·</span>
+              <span class="series-note">
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-layers" /></svg>
+                3-part series
+              </span>
             </p>
-            <a class="blog-entry-link" href="https://brooker.co.za/blog/2026/12/08/incorrectness.html">
-              Read article <span aria-hidden="true">↗</span>
-            </a>
+            <h2>Running Specular on Data Infrastructure</h2>
+            <p class="summary">
+              Jack Vanlightly compares what model checking and code review found in three data systems, then
+              looks at how likely each failure is to occur in practice.
+            </p>
+            <div class="actions">
+              <a
+                href="https://jack-vanlightly.com/blog/2026/12/20/what-i-found-running-specular-on-debezium"
+                title="Debezium · Dec 20, 2026"
+                aria-label="Debezium · Dec 20, 2026"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Debezium
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+              <a
+                href="https://jack-vanlightly.com/blog/2026/12/19/what-i-found-running-specular-on-apache-iceberg-core"
+                title="Apache Iceberg · Dec 19, 2026"
+                aria-label="Apache Iceberg · Dec 19, 2026"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Apache Iceberg
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+              <a
+                href="https://jack-vanlightly.com/blog/2026/12/18/what-i-found-running-specular-on-apache-kafka-consumer-groups"
+                title="Apache Kafka · Dec 18, 2026"
+                aria-label="Apache Kafka · Dec 18, 2026"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Apache Kafka
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+            </div>
           </div>
         </article>
 
-        <article class="blog-entry reveal">
-          <a
-            class="blog-entry-image"
-            href="https://muratbuffalo.blogspot.com/2026/12/tlas-sudden-rise-to-stardom.html"
-            aria-label="Read TLA+'s sudden rise to stardom"
-          >
+        <article class="item" data-kind="article" id="lease-client">
+          <figure class="document">
+            <div class="paper-excerpt">
+              <div class="example">
+                <blockquote>Two clients never both believe they hold the lock at the same moment.</blockquote>
+                <code>safety [mutual_exclusion]
+  valid C ∧ valid D → C = D</code>
+              </div>
+            </div>
+          </figure>
+          <div class="copy">
+            <p class="byline">
+              <span class="author">Marc Brooker</span>
+              <span class="divider" aria-hidden="true">·</span>
+              <time datetime="2026-12-08">Dec 8, 2026</time>
+            </p>
+            <h2>Correct Software II: What Went Wrong</h2>
+            <p class="summary">
+              Marc Brooker revisits his lease client after bug reports from the Specular and Ephyra teams. His
+              proof assumed unique owner IDs, yet two forked processes could generate the same ID and both
+              acquire the lock.
+            </p>
+            <div class="actions">
+              <a
+                href="https://brooker.co.za/blog/2026/12/08/incorrectness.html"
+                aria-label="Read article — Correct Software II: What Went Wrong"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read article
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="item" data-kind="article" id="tla-adoption">
+          <figure class="document">
             <img
               src="../assets/blog-tla-adoption.webp"
               width="1200"
@@ -201,28 +336,35 @@
               loading="lazy"
               decoding="async"
             />
-          </a>
-          <div class="blog-entry-copy">
-            <p class="blog-entry-meta">Dec 6, 2026 · Murat Demirbas</p>
-            <h3>TLA+'s sudden rise to stardom</h3>
-            <p>
-              Murat Demirbas explains how AI has lowered the cost of writing TLA+
-              specifications while raising the stakes for checking generated
-              code. He points to Specular as a way to run model checking in CI.
+          </figure>
+          <div class="copy">
+            <p class="byline">
+              <span class="author">Murat Demirbas</span>
+              <span class="divider" aria-hidden="true">·</span>
+              <time datetime="2026-12-06">Dec 6, 2026</time>
             </p>
-            <a class="blog-entry-link" href="https://muratbuffalo.blogspot.com/2026/12/tlas-sudden-rise-to-stardom.html">
-              Read article <span aria-hidden="true">↗</span>
-            </a>
+            <h2>TLA+'s sudden rise to stardom</h2>
+            <p class="summary">
+              Murat Demirbas explains how AI has lowered the cost of writing TLA+ specifications while raising
+              the stakes for checking generated code. He points to Specular as a way to run model checking in
+              CI.
+            </p>
+            <div class="actions">
+              <a
+                href="https://muratbuffalo.blogspot.com/2026/12/tlas-sudden-rise-to-stardom.html"
+                aria-label="Read article — TLA+'s sudden rise to stardom"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read article
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+            </div>
           </div>
         </article>
 
-        <article class="blog-entry reveal">
-          <a
-            class="blog-entry-image"
-            href="https://www.jiqizhixin.com/articles/2026-08-26-9"
-            hreflang="zh-CN"
-            aria-label="Read the Chinese-language feature about Specula on 机器之心"
-          >
+        <article class="item" data-kind="article" id="jiqizhixin">
+          <figure class="document">
             <img
               src="../assets/blog-jiqizhixin-specula.webp"
               width="920"
@@ -231,28 +373,39 @@
               loading="lazy"
               decoding="async"
             />
-          </a>
-          <div class="blog-entry-copy">
-            <p class="blog-entry-meta">Aug 26, 2026 · <span lang="zh-CN">机器之心</span> · Chinese</p>
-            <h3>Specula: Scaling Formal Specifications to Find Deep Bugs in Real-World Systems</h3>
-            <p>
-              This Chinese-language feature introduces how Specula derives
-              formal specifications from real system code, continuously aligns
-              them with implementation behavior, and uses them to uncover and
+          </figure>
+          <div class="copy">
+            <p class="byline">
+              <span class="author">
+                <span lang="zh-CN">机器之心</span>
+                · Chinese
+              </span>
+              <span class="divider" aria-hidden="true">·</span>
+              <time datetime="2026-08-26">Aug 26, 2026</time>
+            </p>
+            <h2>Specula: Scaling Formal Specifications to Find Deep Bugs in Real-World Systems</h2>
+            <p class="summary">
+              This Chinese-language feature introduces how Specula derives formal specifications from real
+              system code, continuously aligns them with implementation behavior, and uses them to uncover and
               reproduce deep bugs that ordinary testing can miss.
             </p>
-            <a class="blog-entry-link" href="https://www.jiqizhixin.com/articles/2026-08-26-9" hreflang="zh-CN">
-              Read in Chinese <span aria-hidden="true">↗</span>
-            </a>
+            <div class="actions">
+              <a
+                href="https://www.jiqizhixin.com/articles/2026-08-26-9"
+                aria-label="Read in Chinese — Specula: Scaling Formal Specifications to Find Deep Bugs in Real-World Systems"
+                hreflang="zh-CN"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read in Chinese
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+            </div>
           </div>
         </article>
 
-        <article class="blog-entry reveal">
-          <a
-            class="blog-entry-image"
-            href="https://muratbuffalo.blogspot.com/2026/08/specula-scaling-formal-specifications.html"
-            aria-label="Read Specula: Scaling formal specifications for autonomous model checking of system code"
-          >
+        <article class="item" data-kind="article" id="specula-overview">
+          <figure class="document">
             <img
               src="../assets/blog-specula-self-evolving-loops.webp"
               width="892"
@@ -261,27 +414,34 @@
               loading="lazy"
               decoding="async"
             />
-          </a>
-          <div class="blog-entry-copy">
-            <p class="blog-entry-meta">Aug 12, 2026 · Murat Demirbas</p>
-            <h3>Specula: Scaling formal specifications for autonomous model checking of system code</h3>
-            <p>
-              Murat Demirbas explains what makes Specula’s end-to-end approach
-              impressive, then examines open questions around composition and
-              system-level guarantees.
+          </figure>
+          <div class="copy">
+            <p class="byline">
+              <span class="author">Murat Demirbas</span>
+              <span class="divider" aria-hidden="true">·</span>
+              <time datetime="2026-08-12">Aug 12, 2026</time>
             </p>
-            <a class="blog-entry-link" href="https://muratbuffalo.blogspot.com/2026/08/specula-scaling-formal-specifications.html">
-              Read article <span aria-hidden="true">↗</span>
-            </a>
+            <h2>Specula: Scaling formal specifications for autonomous model checking of system code</h2>
+            <p class="summary">
+              Murat Demirbas explains what makes Specula’s end-to-end approach impressive, then examines open
+              questions around composition and system-level guarantees.
+            </p>
+            <div class="actions">
+              <a
+                href="https://muratbuffalo.blogspot.com/2026/08/specula-scaling-formal-specifications.html"
+                aria-label="Read article — Specula: Scaling formal specifications for autonomous model checking of system code"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read article
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+            </div>
           </div>
         </article>
 
-        <article class="blog-entry reveal">
-          <a
-            class="blog-entry-image"
-            href="https://foundation.tlapl.us/challenge/index.html"
-            aria-label="Read the official announcement naming Specula first place in the 2025 TLAi+ Challenge"
-          >
+        <article class="item" data-kind="article" id="tlai-challenge">
+          <figure class="document">
             <img
               src="../assets/blog-tlai-challenge-first-place.webp"
               width="920"
@@ -290,27 +450,61 @@
               loading="lazy"
               decoding="async"
             />
-          </a>
-          <div class="blog-entry-copy">
-            <p class="blog-entry-meta">Aug 12, 2025 · TLA+ Foundation</p>
-            <h3>Specula wins first place in the 2025 TLAi+ Challenge</h3>
-            <p>
-              The TLA+ Foundation and NVIDIA recognized Specula’s Code → Spec
-              approach for deriving TLA+ specifications from source code and
-              checking them against the implementation.
+          </figure>
+          <div class="copy">
+            <p class="byline">
+              <span class="author">TLA+ Foundation</span>
+              <span class="divider" aria-hidden="true">·</span>
+              <time datetime="2025-08-12">Aug 12, 2025</time>
             </p>
-            <a class="blog-entry-link" href="https://foundation.tlapl.us/challenge/index.html">
-              Read announcement <span aria-hidden="true">↗</span>
-            </a>
+            <h2>Specula wins first place in the 2025 TLAi+ Challenge</h2>
+            <p class="summary">
+              The TLA+ Foundation and NVIDIA recognized Specula’s Code → Spec approach for deriving TLA+
+              specifications from source code and checking them against the implementation.
+            </p>
+            <div class="actions">
+              <a
+                href="https://foundation.tlapl.us/challenge/index.html"
+                aria-label="Read announcement — Specula wins first place in the 2025 TLAi+ Challenge"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read announcement
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+              </a>
+            </div>
           </div>
         </article>
-      </section>
-
-      <p class="blog-submit section-shell reveal">
-        Written about Specular? <a href="https://github.com/specular-org/Specular/issues">Send us the link ↗</a>
+      </div>
+      <p class="submit">
+        Written about Specular?
+        <a
+          class="submit-link"
+          href="https://github.com/specular-org/Specular/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Send us the link
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow" /></svg>
+        </a>
       </p>
     </main>
-
+    <template id="zoom-control">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-zoom" /></svg>
+      </button>
+    </template>
+    <dialog class="viewer" aria-labelledby="viewer-label">
+      <div class="image-stage"></div>
+      <div class="source-row">
+        <span id="viewer-label"></span>
+        <button type="button" class="close" aria-label="Close figure" autofocus>
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </div>
+    </dialog>
     <footer class="site-footer">
       <div class="section-shell footer-grid">
         <div class="footer-brand">
@@ -345,5 +539,6 @@
     </footer>
 
     <script src="../script.js" defer></script>
+    <script src="blog.js" defer></script>
   </body>
 </html>

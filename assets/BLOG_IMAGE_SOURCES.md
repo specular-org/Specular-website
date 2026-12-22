@@ -1,5 +1,11 @@
 # Blog image sources
 
+- Figure 3 from Murat Demirbas’s
+  [Specular: Push-Button Model Checking of Real-World Systems](https://muratbuffalo.blogspot.com/2026/12/specular-push-button-model-checking-of.html) (`blog-cross-validation.png`).
+- Chart of Debezium findings by failure mode from Jack Vanlightly’s
+  [What I found running Specular on Debezium](https://jack-vanlightly.com/blog/2026/12/20/what-i-found-running-specular-on-debezium) (`blog-debezium.webp`).
+- The mutual exclusion quote and formula come from the “Safety bugs” section of
+  Marc Brooker’s [Correct Software II: What Went Wrong](https://brooker.co.za/blog/2026/12/08/incorrectness.html).
 - Taxonomy chart from Jack Vanlightly’s
   [What I found running Specular on Apache Kafka consumer groups](https://jack-vanlightly.com/blog/2026/12/18/what-i-found-running-specular-on-apache-kafka-consumer-groups) (`blog-kafka-consumer-groups.webp`).
 - Chart of findings, reproductions, and fixes based on Ju Lin’s
