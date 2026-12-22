@@ -10,6 +10,7 @@ recommended model families.
 - `opencode.png`: OpenCode favicon from `https://opencode.ai/`.
 - `pi.svg`: Pi favicon from `https://pi.dev/`.
 - `cursor.svg`: Cursor favicon from `https://cursor.com/`.
+- `kiro.svg` is the [Kiro favicon](https://kiro.dev/icon.svg) used on the [Kiro CLI site](https://kiro.dev/cli/).
 - `antigravity.svg`: Google Antigravity favicon from
   `https://antigravity.google/`, with its dark-mode style removed so the
   background stays white.
