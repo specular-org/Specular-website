@@ -103,46 +103,23 @@
     <svg width="0" height="0" aria-hidden="true" style="position: absolute">
       <defs>
         <g id="icon-layers"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" /></g>
-        <g id="icon-zoom">
-          <circle cx="10.5" cy="10.5" r="6.5" />
-          <path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5 21 21" />
-        </g>
         <g id="icon-arrow"><path d="M5 19 19 5M6 5h13v13" /></g>
       </defs>
     </svg>
     <main id="main" class="journal section-shell">
       <div class="masthead">
-        <div>
-          <h1>Blog</h1>
-          <p>Research, field reports, and perspectives from the Specular community.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filter posts" hidden>
-          <button type="button" aria-pressed="true" data-filter="all">
-            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <rect x="14" y="14" width="7" height="7" rx="1" />
-            </svg>
-            All posts
-          </button>
-          <button type="button" aria-pressed="false" data-filter="series">
-            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-layers" /></svg>
-            Series
-          </button>
-          <button type="button" aria-pressed="false" data-filter="article">
-            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="4" y="3" width="16" height="18" rx="2" />
-              <path d="M8 8h8m-8 4h8m-8 4h4" />
-            </svg>
-            Articles
-          </button>
-        </div>
-        <span class="sr-only" aria-live="polite" id="results"></span>
+        <h1>Blog</h1>
+        <p>Research, field reports, and perspectives from the Specular community.</p>
       </div>
       <div class="entries">
-        <article class="item" data-kind="article" id="cross-validation">
-          <figure class="document">
+        <article class="item" id="cross-validation">
+          <a
+            class="document"
+            href="https://muratbuffalo.blogspot.com/2026/12/specular-push-button-model-checking-of.html"
+            aria-label="Read article — Specular: Push-Button Model Checking of Real-World Systems"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src="../assets/blog-cross-validation.png"
               width="1114"
@@ -150,7 +127,7 @@
               alt="Figure 3 from Murat Demirbas’s article on cross-validation of the model, code, and properties."
               decoding="async"
             />
-          </figure>
+          </a>
           <div class="copy">
             <p class="byline">
               <span class="author">Murat Demirbas</span>
@@ -176,7 +153,7 @@
           </div>
         </article>
 
-        <article class="item" data-kind="series" id="manyan">
+        <article class="item" id="manyan">
           <figure class="document">
             <img
               src="../assets/blog-manyan.webp"
@@ -228,7 +205,7 @@
           </div>
         </article>
 
-        <article class="item" data-kind="series" id="data-infrastructure">
+        <article class="item" id="data-infrastructure">
           <figure class="document">
             <img
               src="../assets/blog-debezium.webp"
@@ -290,16 +267,23 @@
           </div>
         </article>
 
-        <article class="item" data-kind="article" id="lease-client">
-          <figure class="document">
-            <div class="paper-excerpt">
-              <div class="example">
-                <blockquote>Two clients never both believe they hold the lock at the same moment.</blockquote>
-                <code>safety [mutual_exclusion]
-  valid C ∧ valid D → C = D</code>
-              </div>
-            </div>
-          </figure>
+        <article class="item" id="lease-client">
+          <a
+            class="document"
+            href="https://brooker.co.za/blog/2026/12/08/incorrectness.html"
+            aria-label="Read article — Correct Software II: What Went Wrong"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="../assets/blog-lease.webp"
+              width="1200"
+              height="576"
+              alt="Two forked workers generate the same owner ID and both acquire the same lock"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
           <div class="copy">
             <p class="byline">
               <span class="author">Marc Brooker</span>
@@ -326,8 +310,14 @@
           </div>
         </article>
 
-        <article class="item" data-kind="article" id="tla-adoption">
-          <figure class="document">
+        <article class="item" id="tla-adoption">
+          <a
+            class="document"
+            href="https://muratbuffalo.blogspot.com/2026/12/tlas-sudden-rise-to-stardom.html"
+            aria-label="Read article — TLA+'s sudden rise to stardom"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src="../assets/blog-tla-adoption.webp"
               width="1200"
@@ -336,7 +326,7 @@
               loading="lazy"
               decoding="async"
             />
-          </figure>
+          </a>
           <div class="copy">
             <p class="byline">
               <span class="author">Murat Demirbas</span>
@@ -363,8 +353,15 @@
           </div>
         </article>
 
-        <article class="item" data-kind="article" id="jiqizhixin">
-          <figure class="document">
+        <article class="item" id="jiqizhixin">
+          <a
+            class="document"
+            href="https://www.jiqizhixin.com/articles/2026-08-26-9"
+            aria-label="Read in Chinese — Specula: Scaling Formal Specifications to Find Deep Bugs in Real-World Systems"
+            hreflang="zh-CN"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src="../assets/blog-jiqizhixin-specula.webp"
               width="920"
@@ -373,7 +370,7 @@
               loading="lazy"
               decoding="async"
             />
-          </figure>
+          </a>
           <div class="copy">
             <p class="byline">
               <span class="author">
@@ -404,8 +401,14 @@
           </div>
         </article>
 
-        <article class="item" data-kind="article" id="specula-overview">
-          <figure class="document">
+        <article class="item" id="specula-overview">
+          <a
+            class="document"
+            href="https://muratbuffalo.blogspot.com/2026/08/specula-scaling-formal-specifications.html"
+            aria-label="Read article — Specula: Scaling formal specifications for autonomous model checking of system code"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src="../assets/blog-specula-self-evolving-loops.webp"
               width="892"
@@ -414,7 +417,7 @@
               loading="lazy"
               decoding="async"
             />
-          </figure>
+          </a>
           <div class="copy">
             <p class="byline">
               <span class="author">Murat Demirbas</span>
@@ -440,8 +443,14 @@
           </div>
         </article>
 
-        <article class="item" data-kind="article" id="tlai-challenge">
-          <figure class="document">
+        <article class="item" id="tlai-challenge">
+          <a
+            class="document"
+            href="https://foundation.tlapl.us/challenge/index.html"
+            aria-label="Read announcement — Specula wins first place in the 2025 TLAi+ Challenge"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src="../assets/blog-tlai-challenge-first-place.webp"
               width="920"
@@ -450,7 +459,7 @@
               loading="lazy"
               decoding="async"
             />
-          </figure>
+          </a>
           <div class="copy">
             <p class="byline">
               <span class="author">TLA+ Foundation</span>
@@ -489,22 +498,6 @@
         </a>
       </p>
     </main>
-    <template id="zoom-control">
-      <button type="button" class="enlarge" aria-haspopup="dialog">
-        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-zoom" /></svg>
-      </button>
-    </template>
-    <dialog class="viewer" aria-labelledby="viewer-label">
-      <div class="image-stage"></div>
-      <div class="source-row">
-        <span id="viewer-label"></span>
-        <button type="button" class="close" aria-label="Close figure" autofocus>
-          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 6 12 12M6 18 18 6" />
-          </svg>
-        </button>
-      </div>
-    </dialog>
     <footer class="site-footer">
       <div class="section-shell footer-grid">
         <div class="footer-brand">
@@ -539,6 +532,5 @@
     </footer>
 
     <script src="../script.js" defer></script>
-    <script src="blog.js" defer></script>
   </body>
 </html>
